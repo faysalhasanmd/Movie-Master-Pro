@@ -8,6 +8,11 @@ import MyProfile from "../MyProfile/MyProfile";
 import Login from "../../Authentication/Login";
 import Register from "../../Authentication/Register";
 import AuthRoot from "../Root/AuthRoot";
+import ViewDetails from "../Home/ViewDetails";
+import TryNowForm from "../Home/TryNow";
+import TryNow from "../Home/TryNow";
+import Loading from "../../Loading/Loading";
+import PrivateRoute from "../PrivateRoute/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +29,7 @@ export const router = createBrowserRouter([
         element: <Footer></Footer>,
       },
       {
-        path: "/card-section/:id",
+        path: "/card-section",
         loader: () => fetch("/data.json").then((res) => res.json()),
         element: <CardSection></CardSection>,
       },
@@ -52,5 +57,25 @@ export const router = createBrowserRouter([
         element: <Register></Register>,
       },
     ],
+  },
+  {
+    path: "/view-details/:toyId",
+    element: (
+      <PrivateRoute>
+        <ViewDetails />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/try-now",
+    element: <TryNow></TryNow>,
+  },
+  {
+    path: "/Loading",
+    element: <Loading></Loading>,
+  },
+  {
+    path: "*",
+    element: <p>404 page not found../</p>,
   },
 ]);

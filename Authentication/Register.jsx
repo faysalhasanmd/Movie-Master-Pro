@@ -1,9 +1,11 @@
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../src/Provider/AuthProvider";
 
 const Register = () => {
-  const { createUser } = use(AuthContext);
+  const { createUser, setUser, updateUser } = use(AuthContext);
+  const [validPass, setValidPass] = useState("");
+  const [error, setError] = useState("");
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -11,76 +13,105 @@ const Register = () => {
     const photo = e.target.photo.value;
     const email = e.target.email.value;
     const password = e.target.password.value;
-    console.log(name, photo, email, password);
+
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    } else if (!/[A-Z]/.test(password)) {
+      setError("Password must contain at least one uppercase letter");
+      return;
+    } else if (!/[a-z]/.test(password)) {
+      setError("Password must contain at least one lowercase letter");
+      return;
+    } else {
+      setValidPass("Password is valid");
+      setError("");
+    }
+
     createUser(email, password)
       .then((res) => {
-        console.log(res.user);
+        const user = res.user;
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser(user);
+          })
+          .catch((e) => {
+            console.log(e);
+          });
+        // console.log(res.user);
       })
       .catch((e) => {
         console.log(e);
       });
   };
+
   return (
-    <div className="hero bg-base-200 min-h-screen">
-      <div className="hero-content flex-col lg:flex-row-reverse">
-        <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-          <div className="card-body bg-blue-50 w-[380px]">
-            <h1 className="text-4xl font-bold text-center">Register now!</h1>
-            <form onSubmit={handleRegister} className="card-body ">
-              <fieldset className="fieldset">
-                {/* name */}
-                <label className="label">Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  className="input"
-                  placeholder="Your Name"
-                  required
-                />
-                {/* url */}
-                <label className="label">Photo URL</label>
-                <input
-                  type="text"
-                  name="photo"
-                  className="input"
-                  placeholder="Photo URL"
-                  required
-                />
-                {/* email */}
-                <label className="label">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  className="input"
-                  placeholder="Email"
-                  required
-                />
-                {/* password */}
-                <label className="label">Password</label>
-                <input
-                  type="password"
-                  name="password"
-                  className="input"
-                  placeholder="Password"
-                  required
-                />
-                <div></div>
-                <button type="submit" className="btn btn-neutral mt-4">
-                  Register
-                </button>
-              </fieldset>
-              <p>
-                Already Have an account ?{" "}
-                <Link
-                  to="/auth/login"
-                  className="text-orange-700 hover:underline"
-                >
-                  Login
-                </Link>
-              </p>
-            </form>
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-full max-w-md p-8 bg-white rounded-3xl shadow-2xl border border-gray-200">
+        <h1 className="text-3xl font-extrabold text-center text-indigo-700 mb-6">
+          Register Now!
+        </h1>
+        <form onSubmit={handleRegister} className="space-y-4">
+          <div className="flex flex-col">
+            <label className="mb-1 font-medium text-gray-700">Name</label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              required
+              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+            />
           </div>
-        </div>
+          <div className="flex flex-col">
+            <label className="mb-1 font-medium text-gray-700">Photo URL</label>
+            <input
+              type="text"
+              name="photo"
+              placeholder="Photo URL"
+              required
+              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+            />
+          </div>
+          <div className="flex flex-col">
+            <label className="mb-1 font-medium text-gray-700">Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+            />
+          </div>
+          <div className="flex flex-col">
+            <label className="mb-1 font-medium text-gray-700">Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+              className="px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+            />
+          </div>
+          {error && <p className="text-red-500 font-medium">{error}</p>}
+          {validPass && (
+            <p className="text-green-500 font-medium">{validPass}</p>
+          )}
+          <button
+            type="submit"
+            className="w-full py-2 mt-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition"
+          >
+            Register
+          </button>
+        </form>
+        <p className="mt-4 text-center text-gray-600">
+          Already have an account?{" "}
+          <Link
+            to="/auth/login"
+            className="text-indigo-600 font-medium hover:underline"
+          >
+            Login
+          </Link>
+        </p>
       </div>
     </div>
   );

@@ -1,0 +1,110 @@
+import React, { useEffect, useState } from "react";
+import { FaArrowLeft } from "react-icons/fa";
+import { useLocation, useParams, useNavigate } from "react-router";
+import TryNow from "./TryNow";
+import Loading from "../../Loading/Loading";
+
+const ViewDetails = () => {
+  const { toyId } = useParams();
+  const [toy, setToy] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    setLoading(true);
+    if (location.state?.toy) {
+      setToy(location.state.toy);
+      setLoading(false);
+    } else {
+      fetch("/data.json")
+        .then((res) => res.json())
+        .then((data) => {
+          const foundCard = data.find(
+            (card) => card.toyId.toString() === toyId
+          );
+          if (foundCard) setToy(foundCard);
+          else setError("Toy not found!");
+        })
+        .catch(() => setError("Failed to load toy data"))
+        .finally(() => setLoading(false));
+    }
+  }, [toyId, location.state]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen text-gray-500 text-xl">
+        <Loading></Loading>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen text-red-500">
+        <p className="text-xl mb-4">{error}</p>
+        <button
+          onClick={() => navigate(-1)}
+          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+        >
+          Go Back
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-4 md:px-8">
+      <button
+        onClick={() => navigate(-1)}
+        className="mb-6 flex items-center gap-2 text-gray-700 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-full shadow-sm transition"
+      >
+        <FaArrowLeft></FaArrowLeft> Back
+      </button>
+      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <div className="relative group overflow-hidden">
+          <img
+            src={toy.pictureURL}
+            alt={toy.toyName}
+            className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
+          />
+          <span className="absolute top-4 left-4 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+            {toy.subCategory}
+          </span>
+        </div>
+        <div className="p-8 flex flex-col justify-between">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-800 mb-3">
+              {toy.toyName}
+            </h2>
+            <p className="text-gray-500 text-sm mb-4">
+              Sold by: <span className="font-semibold">{toy.sellerName}</span> (
+              {toy.sellerEmail})
+            </p>
+            <p className="text-gray-700 mb-6">{toy.description}</p>
+            <div className="flex items-center gap-6 mb-6">
+              <span className="text-yellow-500 text-lg font-semibold">
+                ⭐ {toy.rating}
+              </span>
+              <span className="text-gray-600 text-sm">
+                {toy.availableQuantity} in stock
+              </span>
+            </div>
+            <p className="text-4xl font-bold text-blue-600 mb-6">
+              ${toy.price}
+            </p>
+          </div>
+          <button className="mt-4 bg-blue-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all shadow">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+      <div className="">
+        <TryNow></TryNow>
+      </div>
+    </div>
+  );
+};
+
+export default ViewDetails;

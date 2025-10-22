@@ -1,9 +1,20 @@
 import React, { use } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
+import userImg from "../assets/user.png";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
-  const { user } = use(AuthContext);
+  const { user, logOut } = use(AuthContext);
+  const userLogOut = () => {
+    logOut().then(() => {
+      Swal.fire({
+        title: "Drag me!",
+        icon: "success",
+        draggable: true,
+      });
+    });
+  };
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -51,10 +62,22 @@ const Navbar = () => {
           </li>
         </ul>
       </div>
-      <div className="navbar-end">
+      <div className="navbar-end flex items-center gap-2">
+        {user ? (
+          <img
+            className="w-[45px] h-[45px] rounded-full"
+            src={user.photoURL}
+            alt=""
+          />
+        ) : (
+          <img src={userImg} alt="" />
+        )}
         <Link to="/auth/login">
           {user ? (
-            <button className="btn btn-outline hover:bg-blue-500 hover:text-white">
+            <button
+              onClick={userLogOut}
+              className="btn btn-outline hover:bg-blue-500 hover:text-white"
+            >
               LogOut
             </button>
           ) : (
