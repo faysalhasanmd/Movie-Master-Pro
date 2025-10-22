@@ -1,10 +1,11 @@
 import React from "react";
 import { IoIosStarHalf } from "react-icons/io";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData, useParams } from "react-router";
 
 const CardSection = () => {
+  const { id } = useParams();
+  console.log(id);
   const resData = useLoaderData();
-  console.log(resData);
   return (
     <div className="w-6xl mx-auto grid grid-cols-3 mt-[100px] gap-6">
       {resData.map((singleCard) => (
@@ -30,9 +31,12 @@ const CardSection = () => {
             <p className="font-semibold text-orange-600">
               Price : ${singleCard.price}
             </p>
-            <button className="btn w-full bg-amber-600 text-white rounded-2xl hover:bg-blue-300 hover:text-black">
+            <Link
+              to={`/card-section/${id}`}
+              className="btn w-full bg-amber-600 text-white rounded-2xl hover:bg-blue-300 hover:text-black"
+            >
               View More...
-            </button>
+            </Link>
           </div>
         </div>
       ))}

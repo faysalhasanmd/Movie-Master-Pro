@@ -13,6 +13,7 @@ const Footer = () => {
         <div className="grid grid-flow-col gap-4">
           <a>
             <svg
+              // style={{ color: "blue" }}
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -24,6 +25,7 @@ const Footer = () => {
           </a>
           <a>
             <svg
+              style={{ color: "red" }}
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -35,6 +37,7 @@ const Footer = () => {
           </a>
           <a>
             <svg
+              style={{ color: "blue" }}
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -47,9 +50,9 @@ const Footer = () => {
         </div>
       </nav>
       <aside>
-        <p>
-          Copyright © {new Date().getFullYear()} - All right reserved by ACME
-          Industries Ltd
+        <p className="font-semibold text-gray-500">
+          Copyright © {new Date().getFullYear()} - All right reserved by Md
+          Faysal Hasan
         </p>
       </aside>
     </footer>

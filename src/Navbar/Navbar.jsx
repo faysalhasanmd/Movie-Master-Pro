@@ -1,7 +1,9 @@
-import React from "react";
+import React, { use } from "react";
 import { Link } from "react-router";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const Navbar = () => {
+  const { user } = use(AuthContext);
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -35,8 +37,8 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl font-bold">
-          Kids <span className="text-orange-500">Toy</span>
+        <a className="btn btn-ghost text-2xl font-bold">
+          Kids <span className="text-orange-500">Toy</span> Store
         </a>
       </div>
       <div className="navbar-center hidden lg:flex">
@@ -50,7 +52,17 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Login</a>
+        <Link to="/auth/login">
+          {user ? (
+            <button className="btn btn-outline hover:bg-blue-500 hover:text-white">
+              LogOut
+            </button>
+          ) : (
+            <button className="btn btn-outline hover:bg-blue-500 hover:text-white">
+              LogIn
+            </button>
+          )}
+        </Link>
       </div>
     </div>
   );
