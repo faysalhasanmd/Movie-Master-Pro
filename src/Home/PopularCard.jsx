@@ -4,7 +4,7 @@ import { useLoaderData } from "react-router";
 const PopularCard = () => {
   const popular = useLoaderData();
   return (
-    <div className="flex gap-3 w-6xl mx-auto bg-[#f5f5f5] rounded-2xl p-8">
+    <div className="flex gap-3 w-6xl mx-auto bg-[#fdf7f2] rounded-2xl p-8">
       {popular
         .filter((result) => result.rating > 4.6)
         .map((card) => (

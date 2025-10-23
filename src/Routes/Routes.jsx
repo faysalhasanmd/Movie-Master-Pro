@@ -38,10 +38,6 @@ export const router = createBrowserRouter([
         element: <PopularCard></PopularCard>,
         loader: () => fetch("/data.json").then((res) => res.json()),
       },
-      {
-        path: "/my-profile",
-        element: <MyProfile></MyProfile>,
-      },
     ],
   },
   {
@@ -63,6 +59,14 @@ export const router = createBrowserRouter([
     element: (
       <PrivateRoute>
         <ViewDetails />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/my-profile",
+    element: (
+      <PrivateRoute>
+        <MyProfile></MyProfile>
       </PrivateRoute>
     ),
   },

@@ -7,7 +7,7 @@ const CardSection = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="w-6xl mx-auto grid grid-cols-3 mt-[100px] gap-6">
+    <div className="w-6xl mx-auto  grid grid-cols-3 mt-[100px] gap-6">
       {resData.map((singleCard) => (
         <div
           key={singleCard.toyId}

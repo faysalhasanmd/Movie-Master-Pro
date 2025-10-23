@@ -6,8 +6,7 @@ import Loading from "../../Loading/Loading";
 const PrivateRoute = ({ children }) => {
   const { user, loading } = use(AuthContext);
   if (loading) {
-    <Loading></Loading>;
-    return;
+    return <Loading></Loading>;
   }
   console.log(user);
   if (user && user?.email) {
