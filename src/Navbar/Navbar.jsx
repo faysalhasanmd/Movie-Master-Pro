@@ -9,7 +9,7 @@ const Navbar = () => {
   const userLogOut = () => {
     logOut().then(() => {
       Swal.fire({
-        title: "Drag me!",
+        title: "LogOut Successfully!",
         icon: "success",
         draggable: true,
       });
