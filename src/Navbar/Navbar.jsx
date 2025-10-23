@@ -1,11 +1,14 @@
-import React, { use } from "react";
-import { Link } from "react-router";
+import React, { useContext, useEffect } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import userImg from "../assets/user.png";
 import Swal from "sweetalert2";
+import { Link, NavLink } from "react-router";
 
 const Navbar = () => {
-  const { user, logOut } = use(AuthContext);
+  const { user, logOut } = useContext(AuthContext);
+  useEffect(() => {
+    document.title = "Navbar";
+  }, []);
   const userLogOut = () => {
     logOut().then(() => {
       Swal.fire({
@@ -15,6 +18,8 @@ const Navbar = () => {
       });
     });
   };
+
+  const activeClass = "border-b-2 border-amber-500 font-bold";
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -27,13 +32,12 @@ const Navbar = () => {
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
-              {" "}
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
                 d="M4 6h16M4 12h8m-8 6h16"
-              />{" "}
+              />
             </svg>
           </div>
           <ul
@@ -41,10 +45,28 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <Link to="/">Home</Link>
+              <NavLink
+                to="/"
+                className={({ isActive }) => (isActive ? activeClass : "")}
+              >
+                Home
+              </NavLink>
             </li>
             <li>
-              <Link to="/my-profile">My Profile</Link>
+              <NavLink
+                to="/my-profile"
+                className={({ isActive }) => (isActive ? activeClass : "")}
+              >
+                My Profile
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/my-orders"
+                className={({ isActive }) => (isActive ? activeClass : "")}
+              >
+                My Orders
+              </NavLink>
             </li>
           </ul>
         </div>
@@ -55,37 +77,65 @@ const Navbar = () => {
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-semibold text-gray-600">
           <li>
-            <Link to="/">Home</Link>
+            <NavLink
+              to="/"
+              className={({ isActive }) => (isActive ? activeClass : "")}
+            >
+              Home
+            </NavLink>
           </li>
           <li>
-            <Link to="/my-profile">My Profile</Link>
+            <NavLink
+              to="/my-profile"
+              className={({ isActive }) => (isActive ? activeClass : "")}
+            >
+              My Profile
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/my-orders"
+              className={({ isActive }) => (isActive ? activeClass : "")}
+            >
+              My Orders
+            </NavLink>
           </li>
         </ul>
       </div>
       <div className="navbar-end flex items-center gap-2">
         {user ? (
-          <img
-            className="w-[45px] h-[45px] rounded-full"
-            src={user.photoURL}
-            alt=""
-          />
-        ) : (
-          <img src={userImg} alt="" />
-        )}
-        <Link to="/auth/login">
-          {user ? (
-            <button
-              onClick={userLogOut}
-              className="btn btn-outline hover:bg-blue-500 hover:text-white"
+          <div className="relative group">
+            <img
+              className="w-[45px] h-[45px] rounded-full cursor-pointer"
+              src={user.photoURL || userImg}
+              alt="User"
+            />
+            <span
+              className="absolute bottom-[-30px] z-10 left-1/2 -translate-x-1/2 whitespace-nowrap
+                       bg-gray-800 text-white text-sm px-2 py-1 rounded opacity-0
+                       group-hover:opacity-100 transition-opacity"
             >
-              LogOut
-            </button>
-          ) : (
+              {user.displayName || "User"}
+            </span>
+          </div>
+        ) : (
+          <img src={userImg} alt="User" />
+        )}
+
+        {user ? (
+          <button
+            onClick={userLogOut}
+            className="btn btn-outline hover:bg-blue-500 hover:text-white"
+          >
+            LogOut
+          </button>
+        ) : (
+          <NavLink to="/auth/login">
             <button className="btn btn-outline hover:bg-blue-500 hover:text-white">
               LogIn
             </button>
-          )}
-        </Link>
+          </NavLink>
+        )}
       </div>
     </div>
   );

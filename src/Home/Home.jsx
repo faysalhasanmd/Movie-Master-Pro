@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import SwpSlider from "./SwpSlider";
 import { useLoaderData } from "react-router";
 import Marquee from "react-fast-marquee";
@@ -8,6 +8,9 @@ import ExtraSection from "../ExtraSection/ExtraSection";
 
 const Home = () => {
   const data = useLoaderData();
+  useEffect(() => {
+    document.title = "Home";
+  }, []);
   return (
     <div>
       <SwpSlider />

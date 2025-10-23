@@ -13,6 +13,7 @@ import TryNowForm from "../Home/TryNow";
 import TryNow from "../Home/TryNow";
 import Loading from "../../Loading/Loading";
 import PrivateRoute from "../PrivateRoute/PrivateRoute";
+import MyOrders from "../MyOrder/MyOrder";
 
 export const router = createBrowserRouter([
   {
@@ -67,6 +68,14 @@ export const router = createBrowserRouter([
     element: (
       <PrivateRoute>
         <MyProfile></MyProfile>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/my-orders",
+    element: (
+      <PrivateRoute>
+        <MyOrders />
       </PrivateRoute>
     ),
   },

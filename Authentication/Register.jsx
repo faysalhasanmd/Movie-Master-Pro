@@ -1,11 +1,34 @@
-import React, { use, useState } from "react";
-import { Link } from "react-router";
+import React, { use, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../src/Provider/AuthProvider";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../firebase.init";
+import Swal from "sweetalert2";
 
 const Register = () => {
+  const googleProvider = new GoogleAuthProvider();
   const { createUser, setUser, updateUser } = use(AuthContext);
   const [validPass, setValidPass] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = "Register";
+  }, []);
+
+  const handleGoogleAcc = () => {
+    signInWithPopup(auth, googleProvider)
+      .then(() => {
+        Swal.fire({
+          title: "Registration Successfully!",
+          icon: "success",
+        });
+        navigate("/");
+      })
+      .catch((e) => {
+        console.log(e);
+      });
+  };
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -34,6 +57,11 @@ const Register = () => {
         updateUser({ displayName: name, photoURL: photo })
           .then(() => {
             setUser(user);
+            Swal.fire({
+              title: "Registration Successfully!",
+              icon: "success",
+            });
+            navigate("/");
           })
           .catch((e) => {
             console.log(e);
@@ -98,9 +126,15 @@ const Register = () => {
           )}
           <button
             type="submit"
-            className="w-full py-2 mt-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition"
+            className="btn w-full bg-blue-300 text-black rounded-2xl hover:bg-amber-600 hover:text-white"
           >
             Register
+          </button>
+          <button
+            onClick={handleGoogleAcc}
+            className="btn w-full bg-blue-300 text-black rounded-2xl hover:bg-amber-600 hover:text-white"
+          >
+            google
           </button>
         </form>
         <p className="mt-4 text-center text-gray-600">

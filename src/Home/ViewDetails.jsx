@@ -3,6 +3,7 @@ import { FaArrowLeft } from "react-icons/fa";
 import { useLocation, useParams, useNavigate } from "react-router";
 import TryNow from "./TryNow";
 import Loading from "../../Loading/Loading";
+import Swal from "sweetalert2";
 
 const ViewDetails = () => {
   const { toyId } = useParams();
@@ -13,6 +14,7 @@ const ViewDetails = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    document.title = "CardDetails";
     setLoading(true);
     if (location.state?.toy) {
       setToy(location.state.toy);
@@ -53,6 +55,13 @@ const ViewDetails = () => {
       </div>
     );
   }
+
+  const addToCart = () => {
+    Swal.fire({
+      title: "Added to Cart Successfully!",
+      icon: "success",
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 md:px-8">
@@ -95,7 +104,10 @@ const ViewDetails = () => {
               ${toy.price}
             </p>
           </div>
-          <button className="mt-4 bg-blue-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all shadow">
+          <button
+            onClick={addToCart}
+            className="mt-4 bg-blue-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all shadow"
+          >
             Add to Cart
           </button>
         </div>

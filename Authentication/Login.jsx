@@ -1,5 +1,5 @@
-import React, { useRef, useState, useContext } from "react";
-import { Link } from "react-router";
+import React, { useRef, useState, useContext, useEffect } from "react";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../src/Provider/AuthProvider";
 import {
   GoogleAuthProvider,
@@ -16,6 +16,10 @@ const Login = () => {
   const emailRef = useRef();
   const googleProvider = new GoogleAuthProvider();
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  useEffect(() => {
+    document.title = "LogIn";
+  }, []);
   const loginHandler = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -24,6 +28,11 @@ const Login = () => {
       .then((res) => {
         const user = res.user;
         console.log(user);
+        Swal.fire({
+          title: "LogIn Successfully!",
+          icon: "success",
+        });
+        navigate("/");
       })
       .catch((e) => {
         console.log(e);
@@ -31,7 +40,13 @@ const Login = () => {
   };
   const handleGoogle = () => {
     signInWithPopup(auth, googleProvider)
-      .then(() => {})
+      .then(() => {
+        Swal.fire({
+          title: "LogIn Successfully!",
+          icon: "success",
+        });
+        navigate("/");
+      })
       .catch((e) => {
         console.log(e);
       });
@@ -99,7 +114,7 @@ const Login = () => {
               </div>
 
               <p className="font-semibold text-center">
-                New here?{" "}
+                New User Please First ?{" "}
                 <Link
                   to="/auth/register"
                   className="text-red-500 hover:underline"
