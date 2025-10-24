@@ -48,18 +48,18 @@ const SubscribeSection = () => {
 
         <form
           onSubmit={SubscribeUser}
-          className="flex flex-col sm:flex-row items-center justify-center max-w-md sm:max-w-xl mx-auto"
+          className="flex flex-col sm:flex-row items-center justify-center max-w-md sm:max-w-xl mx-auto gap-3 md:gap-0 lg:gap-0"
         >
           <input
             type="email"
             name="email"
             placeholder="@Your email address"
-            className="flex-1 w-full px-5 py-3 sm:py-4 bg-white rounded-l-full text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-orange-400 transition-all duration-300"
+            className="flex-1 w-full px-5 py-3 sm:py-4 bg-white lg:rounded-l-full md:rounded-l-full rounded-full text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-4 focus:ring-orange-400 transition-all duration-300"
             required
           />
           <button
             type="submit"
-            className="w-full sm:w-auto bg-orange-500 hover:bg-blue-400 hover:text-black hover:shadow-lg hover:shadow-orange-400/30 transition-all duration-300 text-white px-8 py-3 sm:py-4 rounded-r-full font-semibold mb-6 sm:mb-0"
+            className="w-full sm:w-auto bg-orange-500 hover:bg-blue-400 hover:text-black hover:shadow-lg hover:shadow-orange-400/30 transition-all duration-300 text-white px-8 py-3 sm:py-4 rounded-full md:rounded-r-full lg:rounded-r-full font-semibold mb-6 sm:mb-0"
           >
             Subscribe
           </button>
