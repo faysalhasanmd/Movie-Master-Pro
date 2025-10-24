@@ -6,7 +6,7 @@ const Footer = () => {
     <footer className=" bg-gradient-to-b from-indigo-100 via-purple-100 to-pink-100">
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div>
-          <h2 className="text-3xl font-extrabold mb-3">ToyGalaxy</h2>
+          <h2 className="text-3xl font-extrabold mb-3">Kids Toy Store</h2>
           <p className="text-sm leading-relaxed opacity-90">
             A world full of joy, color, and imagination. Discover safe,
             creative, and exciting toys that make every child's smile brighter!
@@ -77,8 +77,8 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="bg-gradient-to-b from-indigo-100 via-purple-100 to-pink-200 backdrop-blur-sm py-4 text-center text-sm font-medium tracking-wide">
-        © {new Date().getFullYear()} ToyGalaxy. All Rights Reserved
+      <div className="bg-gradient-to-b bg-gray-900 text-white backdrop-blur-sm py-4 text-center text-sm font-medium tracking-wide">
+        © {new Date().getFullYear()} Kids Toy Store. All Rights Reserved
       </div>
     </footer>
   );

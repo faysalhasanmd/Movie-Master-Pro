@@ -67,7 +67,7 @@ const ViewDetails = () => {
     <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 md:px-8">
       <button
         onClick={() => navigate(-1)}
-        className="mb-6 flex items-center gap-2 text-gray-700 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-full shadow-sm transition"
+        className="mb-6 flex items-center gap-2  bg-amber-500 text-white hover:bg-blue-300 px-4 py-2 rounded-full shadow-sm transition"
       >
         <FaArrowLeft /> Back
       </button>

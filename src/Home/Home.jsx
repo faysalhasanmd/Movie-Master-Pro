@@ -17,17 +17,18 @@ const Home = () => {
   return (
     <div>
       <SwpSlider />
-
-      <div className="bg-teal-50">
-        <Marquee>
+      <div className="mx-auto flex gap-2 w-full items-center bg-teal-50 p-3 rounded-[7px] my-4">
+        <p className="bg-secondary text-white p-4 rounded-l-2xl">Latest</p>
+        <Marquee pauseOnHover>
           <div className="flex flex-wrap gap-3 sm:gap-5 text-[20px] sm:text-[24px] font-bold text-indigo-500 my-4 justify-center">
             {data.map((toy, index) => (
-              <p key={index}>{toy.toyName}</p>
+              <p className="text-4xl text-blue-400" key={index}>
+                {toy.toyName}
+              </p>
             ))}
           </div>
         </Marquee>
       </div>
-
       <div className="flex flex-col sm:flex-row items-center gap-4 my-16 px-4 sm:px-6 md:px-8">
         <hr className="flex-1 border-t-2 border-gray-200" />
         <h2 className="font-grand text-2xl sm:text-3xl md:text-4xl font-extrabold text-center text-pink-400 whitespace-nowrap">

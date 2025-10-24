@@ -19,7 +19,7 @@ const Navbar = () => {
     });
   };
 
-  const activeClass = "border-b-2 border-amber-500 font-bold";
+  const activeClass = "border-l-2 border-r-2 border-teal-500 font-bold";
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -71,7 +71,9 @@ const Navbar = () => {
           </ul>
         </div>
         <a className="btn btn-ghost text-[18px] sm:text-2xl md:text-3xl lg:text-3xl font-bold">
-          Kids <span className="text-orange-500">Toy</span> Store
+          <span className="text-teal-500">Kids</span>{" "}
+          <span className="text-pink-500">Toy</span>{" "}
+          <span className="text-teal-500">Store</span>
         </a>
       </div>
       <div className="navbar-center hidden lg:flex">

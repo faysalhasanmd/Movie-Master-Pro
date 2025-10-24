@@ -14,6 +14,7 @@ import TryNow from "../Home/TryNow";
 import Loading from "../../Loading/Loading";
 import PrivateRoute from "../PrivateRoute/PrivateRoute";
 import MyOrders from "../MyOrder/MyOrder";
+import Error from "../Error/Error";
 
 export const router = createBrowserRouter([
   {
@@ -89,6 +90,6 @@ export const router = createBrowserRouter([
   },
   {
     path: "*",
-    element: <p>404 page not found../</p>,
+    element: <Error></Error>,
   },
 ]);
