@@ -37,14 +37,14 @@ const ViewDetails = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen text-gray-500 text-xl">
-        <Loading></Loading>
+        <Loading />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen text-red-500">
+      <div className="flex flex-col items-center justify-center min-h-screen text-red-500 px-4">
         <p className="text-xl mb-4">{error}</p>
         <button
           onClick={() => navigate(-1)}
@@ -64,35 +64,37 @@ const ViewDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 md:px-8">
+    <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 md:px-8">
       <button
         onClick={() => navigate(-1)}
         className="mb-6 flex items-center gap-2 text-gray-700 bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-full shadow-sm transition"
       >
-        <FaArrowLeft></FaArrowLeft> Back
+        <FaArrowLeft /> Back
       </button>
-      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
-        <div className="relative group overflow-hidden">
+
+      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="relative group overflow-hidden rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
           <img
             src={toy.pictureURL}
             alt={toy.toyName}
-            className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-64 sm:h-80 md:h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="absolute top-4 left-4 bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+          <span className="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
             {toy.subCategory}
           </span>
         </div>
-        <div className="p-8 flex flex-col justify-between">
+
+        <div className="p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-gray-800 mb-3">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">
               {toy.toyName}
             </h2>
             <p className="text-gray-500 text-sm mb-4">
               Sold by: <span className="font-semibold">{toy.sellerName}</span> (
               {toy.sellerEmail})
             </p>
-            <p className="text-gray-700 mb-6">{toy.description}</p>
-            <div className="flex items-center gap-6 mb-6">
+            <p className="text-gray-700 mb-4 sm:mb-6">{toy.description}</p>
+            <div className="flex flex-wrap items-center gap-4 mb-4">
               <span className="text-yellow-500 text-lg font-semibold">
                 ⭐ {toy.rating}
               </span>
@@ -100,20 +102,21 @@ const ViewDetails = () => {
                 {toy.availableQuantity} in stock
               </span>
             </div>
-            <p className="text-4xl font-bold text-blue-600 mb-6">
+            <p className="text-3xl sm:text-4xl font-bold text-blue-600 mb-4 sm:mb-6">
               ${toy.price}
             </p>
           </div>
+
           <button
             onClick={addToCart}
-            className="mt-4 bg-blue-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all shadow"
+            className="mt-4 w-full bg-blue-600 text-white py-3 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-all shadow"
           >
             Add to Cart
           </button>
         </div>
       </div>
-      <div className="">
-        <TryNow></TryNow>
+      <div className="mt-12">
+        <TryNow />
       </div>
     </div>
   );

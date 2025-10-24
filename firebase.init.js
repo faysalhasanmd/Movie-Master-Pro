@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBpBspLzwvpljldxP-qLUuItx4HRrUnKY0",
-  authDomain: "kids-toy-store-45077.firebaseapp.com",
-  projectId: "kids-toy-store-45077",
-  storageBucket: "kids-toy-store-45077.firebasestorage.app",
-  messagingSenderId: "13831542895",
-  appId: "1:13831542895:web:e58bc907972bb2366bd59a",
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase

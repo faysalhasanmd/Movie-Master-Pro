@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import Navbar from "../Navbar/Navbar";
+import Swal from "sweetalert2";
 
 const Profile = () => {
   const { user, updateUser } = useContext(AuthContext);
@@ -33,7 +34,10 @@ const Profile = () => {
       setPreviewName(name);
       setPreviewPhoto(photoURL);
 
-      alert("Profile updated successfully!");
+      Swal.fire({
+        title: "Profile Update Successfully!",
+        icon: "success",
+      });
     } catch (err) {
       console.error(err);
       alert("Error updating profile!");
@@ -45,7 +49,7 @@ const Profile = () => {
   return (
     <div>
       <Navbar></Navbar>
-      <div className="flex flex-col md:flex-row w-full max-w-6xl mx-auto mt-10 gap-6 p-6 bg-white shadow-lg rounded-xl">
+      <div className="flex flex-col-reverse md:flex-row w-full max-w-6xl mx-auto mt-10 gap-6 p-6 bg-white shadow-lg rounded-xl">
         {/* Left Side: Edit Form */}
         <div className="flex-1 p-8 rounded-2xl shadow-lg max-w-md mx-auto bg-gradient-to-r from-[#fae7f5] to-[#e3e8ff]">
           <h2 className="text-3xl font-bold mb-6 text-gray-800">
@@ -56,7 +60,6 @@ const Profile = () => {
             onSubmit={handleSaveChanges}
             className="flex flex-col gap-5 bg-white p-6 rounded-xl shadow-inner"
           >
-            {/* Name Field */}
             <div className="flex flex-col">
               <label className="text-sm font-medium text-gray-700 mb-2">
                 Name
@@ -71,7 +74,6 @@ const Profile = () => {
               />
             </div>
 
-            {/* Photo URL Field */}
             <div className="flex flex-col">
               <label className="text-sm font-medium text-gray-700 mb-2">
                 Photo URL
@@ -85,7 +87,6 @@ const Profile = () => {
               />
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}

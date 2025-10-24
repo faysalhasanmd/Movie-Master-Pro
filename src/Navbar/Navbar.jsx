@@ -23,7 +23,7 @@ const Navbar = () => {
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
-        <div className="dropdown">
+        <div className="dropdown z-10">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -70,7 +70,7 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-2xl font-bold">
+        <a className="btn btn-ghost text-[18px] sm:text-2xl md:text-3xl lg:text-3xl font-bold">
           Kids <span className="text-orange-500">Toy</span> Store
         </a>
       </div>

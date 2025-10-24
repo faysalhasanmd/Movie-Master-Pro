@@ -7,21 +7,23 @@ const CardSection = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="w-6xl mx-auto  grid grid-cols-3 mt-[100px] gap-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
       {resData.map((singleCard) => (
         <div
           key={singleCard.toyId}
-          className="shadow rounded-2xl transform transition duration-500 hover:scale-102"
+          className="shadow-lg rounded-2xl transform transition duration-500 hover:scale-105 bg-white"
         >
           <img
-            className="w-60 h-60 mx-auto"
+            className="w-40 h-40 sm:w-44 sm:h-44 md:w-48 md:h-48 mx-auto mt-4 rounded-xl object-cover"
             src={singleCard.pictureURL}
             alt={singleCard.toyName}
           />
-          <div className="p-7 space-y-2 bg-base-200">
-            <h1 className="text-[20px] font-bold">{singleCard.toyName}</h1>
+          <div className="p-5 sm:p-6 space-y-2 bg-gray-50 rounded-b-2xl">
+            <h1 className="text-[18px] sm:text-[20px] font-bold text-gray-800">
+              {singleCard.toyName}
+            </h1>
 
-            <div className="flex items-center gap-0.5">
+            <div className="flex items-center gap-1">
               <span className="text-gray-700">Rating: {singleCard.rating}</span>
               <IoIosStarHalf className="text-yellow-500" />
             </div>
@@ -33,13 +35,14 @@ const CardSection = () => {
             <p className="font-semibold text-orange-600">
               Price: ${singleCard.price}
             </p>
+
             <button
               onClick={() =>
                 navigate(`/view-details/${singleCard.toyId}`, {
                   state: { toy: singleCard },
                 })
               }
-              className="btn w-full bg-amber-600 text-white rounded-2xl hover:bg-blue-300 hover:text-black"
+              className="btn w-full bg-amber-600 text-white rounded-2xl hover:bg-blue-300 hover:text-black transition"
             >
               View More...
             </button>
