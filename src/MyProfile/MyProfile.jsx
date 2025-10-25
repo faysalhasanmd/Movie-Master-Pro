@@ -12,7 +12,7 @@ const Profile = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    document.title = "MyProfile";
+    document.title = "Kids Toy Store | MyProfile";
     if (user) {
       setName(user.displayName || "");
       setPhotoURL(user.photoURL || "");

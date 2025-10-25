@@ -11,7 +11,7 @@ const MyOrders = () => {
   }
 
   useEffect(() => {
-    document.title = "My Orders";
+    document.title = "Kids Toy Store | My Orders";
   }, []);
 
   const orders = [

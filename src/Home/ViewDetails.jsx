@@ -14,7 +14,7 @@ const ViewDetails = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    document.title = "CardDetails";
+    document.title = "Kids Toy Store | CardDetails";
     setLoading(true);
     if (location.state?.toy) {
       setToy(location.state.toy);

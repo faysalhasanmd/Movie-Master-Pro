@@ -7,7 +7,7 @@ import { Link, NavLink } from "react-router";
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   useEffect(() => {
-    document.title = "Navbar";
+    document.title = "Kids Toy Store | Navbar";
   }, []);
   const userLogOut = () => {
     logOut().then(() => {

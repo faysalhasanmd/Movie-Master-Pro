@@ -16,7 +16,7 @@ const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    document.title = "Register";
+    document.title = "Kids Toy Store | Register";
   }, []);
 
   const handleGoogleAcc = () => {

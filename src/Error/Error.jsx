@@ -3,7 +3,7 @@ import errorImg from "../assets/error.jpg";
 
 const Error = () => {
   useEffect(() => {
-    document.title = "Error";
+    document.title = "Kids Toy Store | Error";
   }, []);
   return (
     <div className="min-h-screen flex justify-center items-center">

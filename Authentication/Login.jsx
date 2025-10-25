@@ -19,7 +19,7 @@ const Login = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "LogIn";
+    document.title = "Kids Toy Store | LogIn";
   }, []);
 
   const loginHandler = (e) => {

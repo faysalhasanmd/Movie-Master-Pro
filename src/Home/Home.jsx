@@ -11,7 +11,7 @@ const Home = () => {
   const data = useLoaderData();
 
   useEffect(() => {
-    document.title = "Home";
+    document.title = "Kids Toy Store | Home";
   }, []);
 
   return (
