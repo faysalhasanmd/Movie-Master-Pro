@@ -18,7 +18,9 @@ const Home = () => {
     <div>
       <SwpSlider />
       <div className="mx-auto flex gap-2 w-full items-center bg-teal-50 p-3 rounded-[7px] my-4">
-        <p className="bg-secondary text-white p-4 rounded-l-2xl">Latest</p>
+        <p className="bg-secondary text-white font-bold p-4 rounded-l-2xl">
+          Latest
+        </p>
         <Marquee pauseOnHover>
           <div className="flex flex-wrap gap-3 sm:gap-5 text-[20px] sm:text-[24px] font-bold text-indigo-500 my-4 justify-center">
             {data.map((toy, index) => (
@@ -47,13 +49,9 @@ const Home = () => {
       </div>
       <CardSection />
 
-      <div className="flex flex-col sm:flex-row items-center gap-4 my-16 px-4 sm:px-6 md:px-8">
-        <hr className="flex-1 border-t-2 border-gray-200" />
-        <h2 className="font-grand text-2xl sm:text-3xl md:text-4xl font-extrabold text-center text-pink-400 whitespace-nowrap">
-          Our <span className="text-teal-400">Extra</span> Section
-        </h2>
-        <hr className="flex-1 border-t-2 border-gray-200" />
-      </div>
+      <h2 className="font-grand mt-28 mb-20 w-5xl mx-auto bg-blue-700 p-2 rounded-2xl  text-center text-white whitespace-nowrap">
+        <span>30% oFF on this thing, Don't miss this !</span>
+      </h2>
       <ExtraSection />
       <SubscribeSection></SubscribeSection>
     </div>

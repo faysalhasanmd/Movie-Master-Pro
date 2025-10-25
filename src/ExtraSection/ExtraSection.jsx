@@ -25,8 +25,7 @@ const ExtraSection = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fdf7f2] flex flex-col md:flex-row p-6 md:p-12 gap-10">
-      {/* Left Side - Image */}
+    <div className="min-h-screen bg-[#fdf7f2] flex flex-col md:flex-row p-6 md:p-12">
       <div className="flex flex-col md:w-1/2 items-center">
         <img
           src={toy.pictureURL}
@@ -34,8 +33,6 @@ const ExtraSection = () => {
           className="rounded-2xl shadow-lg w-full max-w-md"
         />
       </div>
-
-      {/* Right Side - Details */}
       <div className="md:w-1/2 flex flex-col justify-center">
         <p className="text-green-600 font-semibold text-sm mb-2">In Stock</p>
         <h1 className="text-4xl font-extrabold text-gray-900 mb-4">
@@ -50,7 +47,8 @@ const ExtraSection = () => {
         <p className="text-gray-700 mb-6 leading-relaxed">{toy.description}</p>
 
         <div className="text-2xl font-bold text-gray-900 mb-4">
-          Rs. {toy.price.toFixed(2)}
+          Rs. <span className="text-orange-600">{toy.price.toFixed(2)}</span>
+          <span className="text-[18px] text-orange-600">৳</span>
         </div>
 
         <p className="text-sm text-gray-600 mb-1">
@@ -58,9 +56,7 @@ const ExtraSection = () => {
         </p>
         <p className="text-sm text-gray-600 mb-4">{toy.sellerEmail}</p>
 
-        <p className="text-yellow-500 font-semibold mb-4">
-          ⭐ {toy.rating} / 5
-        </p>
+        <p className="text-gray-600 font-semibold mb-4">⭐ {toy.rating} / 5</p>
 
         <button
           onClick={btnHandle}

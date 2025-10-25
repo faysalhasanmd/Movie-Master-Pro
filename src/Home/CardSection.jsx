@@ -32,8 +32,11 @@ const CardSection = () => {
               Available: {singleCard.availableQuantity}
             </p>
 
-            <p className="font-semibold text-orange-600">
-              Price: ${singleCard.price}
+            <p className="text-gray-700">
+              Price:{" "}
+              <span className="text-orange-600 font-bold">
+                {singleCard.price}৳
+              </span>
             </p>
 
             <button

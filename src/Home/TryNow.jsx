@@ -8,12 +8,11 @@ const TryNow = () => {
     <Loading></Loading>;
     Swal.fire({
       title: "Good job!",
-      text: "You clicked the button!",
       icon: "success",
     });
   };
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-6">
+    <div className="flex items-center justify-center bg-gray-50 p-6">
       <div className="bg-white shadow-xl rounded-3xl p-8 max-w-md w-full">
         <h2 className="text-2xl font-bold mb-6 text-center">Try Now</h2>
         <form onSubmit={handleSubmit} className="space-y-4">

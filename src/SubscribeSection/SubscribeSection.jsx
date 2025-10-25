@@ -17,7 +17,6 @@ const SubscribeSection = () => {
 
     Swal.fire({
       title: `Thanks for subscribing, ${email}!`,
-      text: "You'll now receive the latest toy news & exclusive deals 🎉",
       icon: "success",
       confirmButtonColor: "#f97316",
     });
@@ -48,7 +47,7 @@ const SubscribeSection = () => {
 
         <form
           onSubmit={SubscribeUser}
-          className="flex flex-col sm:flex-row items-center justify-center max-w-md sm:max-w-xl mx-auto gap-3 md:gap-0 lg:gap-0"
+          className="flex flex-col sm:flex-row items-center justify-center max-w-md sm:max-w-xl mx-auto gap-2"
         >
           <input
             type="email"

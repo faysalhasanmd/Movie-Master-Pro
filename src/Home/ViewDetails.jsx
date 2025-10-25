@@ -72,7 +72,7 @@ const ViewDetails = () => {
         <FaArrowLeft /> Back
       </button>
 
-      <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="max-w-5xl mx-auto bg-white rounded-3xl  overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="relative group overflow-hidden rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
           <img
             src={toy.pictureURL}
@@ -115,7 +115,7 @@ const ViewDetails = () => {
           </button>
         </div>
       </div>
-      <div className="mt-12">
+      <div className="mt-7">
         <TryNow />
       </div>
     </div>
