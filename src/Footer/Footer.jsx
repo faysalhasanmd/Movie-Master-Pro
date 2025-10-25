@@ -69,7 +69,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
       <div className="border-t border-gray-200 mt-14 pt-6 text-center text-sm text-gray-500">
         © {new Date().getFullYear()} Kids Toy Store. All Rights Reserved.
         <div className="mt-2">

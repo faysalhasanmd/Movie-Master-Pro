@@ -18,7 +18,6 @@ const Navbar = () => {
       });
     });
   };
-
   const activeClass = "border-l-2 border-r-2 border-teal-500 font-bold";
   return (
     <div className="navbar bg-base-100 shadow-sm">

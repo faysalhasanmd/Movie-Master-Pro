@@ -1,5 +1,6 @@
 import Aos from "aos";
 import { useEffect } from "react";
+import { FaStar } from "react-icons/fa";
 import Swal from "sweetalert2";
 
 const ExtraSection = () => {
@@ -65,7 +66,9 @@ const ExtraSection = () => {
         </p>
         <p className="text-sm text-gray-600 mb-4">{toy.sellerEmail}</p>
 
-        <p className="text-gray-600 font-semibold mb-4">⭐ {toy.rating} / 5</p>
+        <p className="text-gray-600 font-semibold mb-4">
+          <FaStar /> {toy.rating} / 5
+        </p>
 
         <button
           onClick={btnHandle}

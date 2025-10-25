@@ -41,13 +41,13 @@ const Register = () => {
     const password = e.target.password.value;
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters");
+      setError("Password must be at least 6 characters!");
       return;
     } else if (!/[A-Z]/.test(password)) {
-      setError("Password must contain at least one uppercase letter");
+      setError("Password must contain at least one uppercase letter!");
       return;
     } else if (!/[a-z]/.test(password)) {
-      setError("Password must contain at least one lowercase letter");
+      setError("Password must contain at least one lowercase letter!");
       return;
     } else {
       setValidPass("Password is valid, Registration Successfully!");

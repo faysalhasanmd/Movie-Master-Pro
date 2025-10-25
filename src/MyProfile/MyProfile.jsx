@@ -20,8 +20,6 @@ const Profile = () => {
       setPreviewPhoto(user.photoURL || "");
     }
   }, [user]);
-
-  //await pauses the function until the async task completes.
   const handleSaveChanges = async (e) => {
     e.preventDefault();
     if (!user) return alert("User not logged in..!");
@@ -33,7 +31,6 @@ const Profile = () => {
       });
       setPreviewName(name);
       setPreviewPhoto(photoURL);
-
       Swal.fire({
         title: "Profile Update Successfully!",
         icon: "success",
@@ -50,12 +47,10 @@ const Profile = () => {
     <div>
       <Navbar></Navbar>
       <div className="flex flex-col-reverse md:flex-row w-full max-w-6xl mx-auto mt-10 gap-6 p-6 bg-white shadow-lg rounded-xl">
-        {/* Left Side: Edit Form */}
         <div className="flex-1 p-8 rounded-2xl shadow-lg max-w-md mx-auto bg-gradient-to-r from-[#fae7f5] to-[#e3e8ff]">
           <h2 className="text-3xl font-bold mb-6 text-gray-800">
             Edit Profile
           </h2>
-
           <form
             onSubmit={handleSaveChanges}
             className="flex flex-col gap-5 bg-white p-6 rounded-xl shadow-inner"
@@ -73,7 +68,6 @@ const Profile = () => {
                 required
               />
             </div>
-
             <div className="flex flex-col">
               <label className="text-sm font-medium text-gray-700 mb-2">
                 Photo URL
@@ -86,7 +80,6 @@ const Profile = () => {
                 placeholder="Enter photo URL"
               />
             </div>
-
             <button
               type="submit"
               disabled={loading}
@@ -96,8 +89,6 @@ const Profile = () => {
             </button>
           </form>
         </div>
-
-        {/* Right Side: Display Info */}
         <div className="flex-1 flex flex-col items-center justify-center gap-4 p-6 rounded-2xl bg-gradient-to-b from-indigo-100 via-purple-100 to-pink-100 shadow-lg">
           <div className="w-44 h-44 rounded-full overflow-hidden border-4 border-white shadow-md">
             <img

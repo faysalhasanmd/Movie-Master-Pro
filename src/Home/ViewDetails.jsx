@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaStar } from "react-icons/fa";
 import { useLocation, useParams, useNavigate } from "react-router";
 import TryNow from "./TryNow";
 import Loading from "../../Loading/Loading";
@@ -96,7 +96,7 @@ const ViewDetails = () => {
             <p className="text-gray-700 mb-4 sm:mb-6">{toy.description}</p>
             <div className="flex flex-wrap items-center gap-4 mb-4">
               <span className="text-yellow-500 text-lg font-semibold">
-                ⭐ {toy.rating}
+                <FaStar /> {toy.rating}
               </span>
               <span className="text-gray-600 text-sm">
                 {toy.availableQuantity} in stock
