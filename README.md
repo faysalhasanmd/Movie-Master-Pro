@@ -6,49 +6,49 @@ Kids Toy Store is an interactive and responsive online toy store built with Reac
 
 ## Navbar
 
-- The **Navbar** is visible on all pages for easy navigation.
-- Highlights the **active route** the user is currently on.
-- Shows **user photo** and **Login button** when the user is not logged in.
-- When the user is logged in, the **Login button** changes to **Logout**, and the Navbar displays the user photo. Hovering over the photo shows the **user name**.
+- The Navbar is visible on all pages for easy navigation.
+- Highlights the active route the user is currently on.
+- Shows user photo and Login button\*\* when the user is not logged in.
+- When the user is logged in, the Login button changes to Logout, and the Navbar displays the user photo. Hovering over the photo shows the user name.
 - Provides quick access to all main pages, including Home, My Profile, My Orders, and other private routes.
-- Profile photo appears on the Navbar; hovering shows the **user name**.
+- Profile photo appears on the Navbar; hovering shows the user name.
 
 ## Project Overview
 
 This project includes multiple pages and features for a complete user experience:
 
-## **Home Page**
+## Home Page
 
-- **Swiper Slider** for showcasing featured products.
-- Sections for **Popular Brands** and **All Brands**.
-- Additional **Extra Section** for promotions or highlights.
-- **Subscribe Section** for newsletter subscription.
-- **Footer Section** with social media links (Facebook, Twitter, Instagram, YouTube) that redirect users to respective platforms.
+- Swiper Slider for showcasing featured products.
+- Sections for Popular Brands and All Brands.
+- Additional discount Section for promotions or highlights.
+- Subscribe Section for newsletter subscription.
+- Footer Section with social media links (Facebook, Twitter, Instagram, YouTube) that redirect users to respective platforms.
 
-## **Private Routes**
+## Private Routes
 
-- Certain pages are **protected** and only accessible to authenticated users:
-  - **View Details Page** – Users can view detailed information about specific products.
-  - **My Profile Page** – Users can edit their profile, including **name** and **profile photo (photoURL)**, with **real-time updates**.
-  - **My Orders Page** – Displays all orders made by the user.
-- Users are redirected to the **Login Page** if they try to access these pages without authentication.
+- Certain pages are protected and only accessible to authenticated users:
+  - View Details Page – Users can view detailed information about specific products.
+  - My Profile Page – Users can edit their profile, including name and profile photo (photoURL), with real-time updates.
+  - My Orders Page – Displays all orders made by the user.
+- Users are redirected to the Login Page if they try to access these pages without authentication.
 
-## **My Profile Page**
+## My Profile Page
 
-- Users can **edit their profile**, including **name** and **profile photo (photoURL)**.
-- Clicking the **Save Change** button updates the user’s information **in real-time**.
-- **Logout button** replaces login when user is authenticated.
+- Users can edit their profile, including name and profile photo (photoURL).
+- Clicking the Save Change button updates the user’s information in real-time.
+- Logout button replaces login when user is authenticated.
 
-## **Authentication**
+## Authentication
 
-- **Registration Page** for new users.
-- **Login Page** with **Email/Password** and **Google Authentication** options.
-- Password **show/hide toggle** and **Reset Password** option included for convenience.
-- After login, users can access private routes and see their **profile photo** in the Navbar.
+- Registration Page for new users.
+- Login Page with Email/Password and Google Authentication options.
+- Password show/hide toggle and Reset Password option included for convenience.
+- After login, users can access private routes and see their profile photo in the Navbar.
 
-## **Footer**
+## Footer
 
-- Includes social media icons: **Facebook, Twitter, Instagram, YouTube**.
+- Includes social media icons: Facebook, Twitter, Instagram, YouTube\*\*.
 - Clicking icons redirects users to respective platforms.
 
 ## Key Features
@@ -81,6 +81,9 @@ This project includes multiple pages and features for a complete user experience
 
 ## Installation
 
-1. Clone the repository:
-   -bash
-   git clone https://github.com/programming-hero-web-course2/b12-a9-firesheild-faysalhasanmd
+# 1. Clone my repository:
+
+-bash
+git clone https://github.com/programming-hero-web-course2/b12-a9-firesheild-faysalhasanmd
+
+# 2.My Project Live-Link:
