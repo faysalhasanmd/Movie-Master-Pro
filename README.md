@@ -17,38 +17,39 @@ Kids Toy Store is an interactive and responsive online toy store built with Reac
 
 This project includes multiple pages and features for a complete user experience:
 
-1. **Home Page**
+## **Home Page**
 
-   - **Swiper Slider** for showcasing featured products.
-   - Sections for **Popular Brands** and **All Brands**.
-   - Additional **Extra Section** for promotions or highlights.
-   - **Subscribe Section** for newsletter subscription.
-   - **Footer Section** with social media links (Facebook, Twitter, Instagram, YouTube) that redirect users to respective platforms.
+- **Swiper Slider** for showcasing featured products.
+- Sections for **Popular Brands** and **All Brands**.
+- Additional **Extra Section** for promotions or highlights.
+- **Subscribe Section** for newsletter subscription.
+- **Footer Section** with social media links (Facebook, Twitter, Instagram, YouTube) that redirect users to respective platforms.
 
-2. **Private Routes**
+## **Private Routes**
 
-   - Certain pages are **protected** and only accessible to authenticated users:
-     - **View Details Page** – Users can view detailed information about specific products.
-     - **My Profile Page** – Users can edit their profile, including **name** and **profile photo (photoURL)**, with **real-time updates**.
-     - **My Orders Page** – Displays all orders made by the user.
-   - Users are redirected to the **Login Page** if they try to access these pages without authentication.
+- Certain pages are **protected** and only accessible to authenticated users:
+  - **View Details Page** – Users can view detailed information about specific products.
+  - **My Profile Page** – Users can edit their profile, including **name** and **profile photo (photoURL)**, with **real-time updates**.
+  - **My Orders Page** – Displays all orders made by the user.
+- Users are redirected to the **Login Page** if they try to access these pages without authentication.
 
-3. **My Profile Page**
+## **My Profile Page**
 
-   - Users can **edit their profile**, including **name** and **profile photo (photoURL)**.
-   - Clicking the **Save Change** button updates the user’s information **in real-time**.
-   - **Logout button** replaces login when user is authenticated.
+- Users can **edit their profile**, including **name** and **profile photo (photoURL)**.
+- Clicking the **Save Change** button updates the user’s information **in real-time**.
+- **Logout button** replaces login when user is authenticated.
 
-4. **Authentication**
+## **Authentication**
 
-   - **Registration Page** for new users.
-   - **Login Page** with **Email/Password** and **Google Authentication** options.
-   - Password **show/hide toggle** and **Reset Password** option included for convenience.
-   - After login, users can access private routes and see their **profile photo** in the Navbar.
+- **Registration Page** for new users.
+- **Login Page** with **Email/Password** and **Google Authentication** options.
+- Password **show/hide toggle** and **Reset Password** option included for convenience.
+- After login, users can access private routes and see their **profile photo** in the Navbar.
 
-5. **Footer**
-   - Includes social media icons: **Facebook, Twitter, Instagram, YouTube**.
-   - Clicking icons redirects users to respective platforms.
+## **Footer**
+
+- Includes social media icons: **Facebook, Twitter, Instagram, YouTube**.
+- Clicking icons redirects users to respective platforms.
 
 ## Key Features
 
@@ -76,6 +77,7 @@ This project includes multiple pages and features for a complete user experience
 - `react-fast-marquee` - Smooth scrolling text and marquee.
 - `react-icons` - Icon library.
 - `react-spinners` - Loading spinners for React apps.
+- `aos` - Animate On Scroll library for scroll-based animations in React.
 
 ## Installation
 

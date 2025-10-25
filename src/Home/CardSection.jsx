@@ -1,4 +1,5 @@
-import React from "react";
+import Aos from "aos";
+import React, { useEffect } from "react";
 import { IoIosStarHalf } from "react-icons/io";
 import { useLoaderData, useNavigate } from "react-router";
 
@@ -6,10 +7,15 @@ const CardSection = () => {
   const resData = useLoaderData();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    Aos.init({ duration: 2000, once: true });
+  }, []);
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
       {resData.map((singleCard) => (
         <div
+          data-aos="fade-up"
           key={singleCard.toyId}
           className="shadow-lg rounded-2xl transform transition duration-500 hover:scale-105 bg-white"
         >

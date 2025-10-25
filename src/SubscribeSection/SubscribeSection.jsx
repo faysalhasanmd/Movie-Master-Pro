@@ -1,4 +1,5 @@
-import React from "react";
+import Aos from "aos";
+import React, { useEffect } from "react";
 import Swal from "sweetalert2";
 
 const SubscribeSection = () => {
@@ -24,8 +25,13 @@ const SubscribeSection = () => {
     e.target.reset();
   };
 
+  useEffect(() => {
+    Aos.init({ duration: 2000, once: true });
+  }, []);
+
   return (
     <div
+      data-aos="fade-up"
       className="relative bg-cover bg-center bg-no-repeat min-h-[70vh] flex items-center justify-center"
       style={{
         backgroundImage:

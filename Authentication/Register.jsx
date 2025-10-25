@@ -50,7 +50,7 @@ const Register = () => {
       setError("Password must contain at least one lowercase letter");
       return;
     } else {
-      setValidPass("Password is valid");
+      setValidPass("Password is valid, Registration Successfully!");
       setError("");
     }
 

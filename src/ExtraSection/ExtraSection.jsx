@@ -1,3 +1,5 @@
+import Aos from "aos";
+import { useEffect } from "react";
 import Swal from "sweetalert2";
 
 const ExtraSection = () => {
@@ -24,8 +26,15 @@ const ExtraSection = () => {
     });
   };
 
+  useEffect(() => {
+    Aos.init({ duration: 2000, once: true });
+  }, []);
+
   return (
-    <div className="min-h-screen bg-[#fdf7f2] flex flex-col md:flex-row p-6 md:p-12">
+    <div
+      data-aos="fade-up"
+      className="min-h-screen bg-[#fdf7f2] flex flex-col md:flex-row p-6 md:p-12"
+    >
       <div className="flex flex-col md:w-1/2 items-center">
         <img
           src={toy.pictureURL}
