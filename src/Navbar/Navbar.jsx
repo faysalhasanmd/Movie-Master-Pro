@@ -70,11 +70,14 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost text-[18px] sm:text-2xl md:text-3xl lg:text-3xl font-bold">
+        <Link
+          to="/"
+          className="btn btn-ghost text-[18px] sm:text-2xl md:text-3xl lg:text-3xl font-bold"
+        >
           <span className="text-teal-500">Kids</span>{" "}
           <span className="text-pink-500">Toy</span>{" "}
           <span className="text-teal-500">Store</span>
-        </a>
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-semibold text-gray-600">

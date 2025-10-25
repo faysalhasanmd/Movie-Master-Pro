@@ -49,8 +49,8 @@ const Home = () => {
       </div>
       <CardSection />
 
-      <h2 className="font-grand mt-28 mb-20 w-5xl mx-auto bg-blue-700 p-2 rounded-2xl  text-center text-white whitespace-nowrap">
-        <span>30% oFF on this thing, Don't miss this !</span>
+      <h2 className="font-grand mt-20 mb-12 w-[80%] mx-auto bg-blue-700 py-3 px-5 rounded-2xl text-center text-white text-base sm:text-xs md:text-xl">
+        30% OFF on this items! Don't miss out!
       </h2>
       <ExtraSection />
       <SubscribeSection></SubscribeSection>
