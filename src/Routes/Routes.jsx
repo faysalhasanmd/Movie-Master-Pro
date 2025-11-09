@@ -2,19 +2,15 @@ import { createBrowserRouter } from "react-router";
 import Root from "../Root/Root";
 import Home from "../Home/Home";
 import Footer from "../Footer/Footer";
-import CardSection from "../Home/CardSection";
-import PopularCard from "../Home/PopularCard";
 import MyProfile from "../MyProfile/MyProfile";
 import Login from "../../Authentication/Login";
 import Register from "../../Authentication/Register";
 import AuthRoot from "../Root/AuthRoot";
 import ViewDetails from "../Home/ViewDetails";
-import TryNowForm from "../Home/TryNow";
-import TryNow from "../Home/TryNow";
-import Loading from "../../Loading/Loading";
 import PrivateRoute from "../PrivateRoute/PrivateRoute";
-import MyOrders from "../MyOrder/MyOrder";
 import Error from "../Error/Error";
+import MyCollection from "../MyCollection/MyCollection";
+import AllMovie from "../AllMovie/AllMovie";
 
 export const router = createBrowserRouter([
   {
@@ -31,14 +27,12 @@ export const router = createBrowserRouter([
         element: <Footer></Footer>,
       },
       {
-        path: "/card-section",
-        loader: () => fetch("/data.json").then((res) => res.json()),
-        element: <CardSection></CardSection>,
+        path: "myCollection",
+        element: <MyCollection></MyCollection>,
       },
       {
-        path: "/popular-card",
-        element: <PopularCard></PopularCard>,
-        loader: () => fetch("/data.json").then((res) => res.json()),
+        path: "allMovie",
+        element: <AllMovie></AllMovie>,
       },
     ],
   },
@@ -56,6 +50,7 @@ export const router = createBrowserRouter([
       },
     ],
   },
+
   {
     path: "/view-details/:toyId",
     element: (
@@ -64,6 +59,7 @@ export const router = createBrowserRouter([
       </PrivateRoute>
     ),
   },
+
   {
     path: "/my-profile",
     element: (
@@ -72,22 +68,7 @@ export const router = createBrowserRouter([
       </PrivateRoute>
     ),
   },
-  {
-    path: "/my-orders",
-    element: (
-      <PrivateRoute>
-        <MyOrders />
-      </PrivateRoute>
-    ),
-  },
-  {
-    path: "/try-now",
-    element: <TryNow></TryNow>,
-  },
-  {
-    path: "/Loading",
-    element: <Loading></Loading>,
-  },
+
   {
     path: "*",
     element: <Error></Error>,

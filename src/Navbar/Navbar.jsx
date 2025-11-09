@@ -7,7 +7,7 @@ import { Link, NavLink } from "react-router";
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   useEffect(() => {
-    document.title = "Kids Toy Store | Navbar";
+    document.title = "Kids Toy Store | Nav";
   }, []);
   const userLogOut = () => {
     logOut().then(() => {
@@ -19,6 +19,52 @@ const Navbar = () => {
     });
   };
   const activeClass = "border-l-2 border-r-2 border-teal-500 font-bold";
+
+  const links = (
+    <>
+      <li>
+        <NavLink
+          to="/"
+          className={({ isActive }) => (isActive ? activeClass : "")}
+        >
+          Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/my-profile"
+          className={({ isActive }) => (isActive ? activeClass : "")}
+        >
+          My Profile
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/allMovie"
+          className={({ isActive }) => (isActive ? activeClass : "")}
+        >
+          All Movie
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/myCollection"
+          className={({ isActive }) => (isActive ? activeClass : "")}
+        >
+          My Collection
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/auth/register"
+          className={({ isActive }) => (isActive ? activeClass : "")}
+        >
+          Register
+        </NavLink>
+      </li>
+    </>
+  );
+
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -43,67 +89,21 @@ const Navbar = () => {
             tabIndex="-1"
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
-            <li>
-              <NavLink
-                to="/"
-                className={({ isActive }) => (isActive ? activeClass : "")}
-              >
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/my-profile"
-                className={({ isActive }) => (isActive ? activeClass : "")}
-              >
-                My Profile
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/my-orders"
-                className={({ isActive }) => (isActive ? activeClass : "")}
-              >
-                My Orders
-              </NavLink>
-            </li>
+            {links}
           </ul>
         </div>
         <Link
           to="/"
           className="btn btn-ghost text-[18px] sm:text-2xl md:text-3xl lg:text-3xl font-bold"
         >
-          <span className="text-teal-500">Kids</span>{" "}
-          <span className="text-pink-500">Toy</span>{" "}
-          <span className="text-teal-500">Store</span>
+          <span className="text-teal-500">Movie</span>{" "}
+          <span className="text-pink-500">Master</span>{" "}
+          <span className="text-teal-500">Pro</span>
         </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-semibold text-gray-600">
-          <li>
-            <NavLink
-              to="/"
-              className={({ isActive }) => (isActive ? activeClass : "")}
-            >
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/my-profile"
-              className={({ isActive }) => (isActive ? activeClass : "")}
-            >
-              My Profile
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/my-orders"
-              className={({ isActive }) => (isActive ? activeClass : "")}
-            >
-              My Orders
-            </NavLink>
-          </li>
+          {links}
         </ul>
       </div>
       <div className="navbar-end flex items-center gap-2">

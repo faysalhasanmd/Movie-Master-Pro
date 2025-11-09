@@ -1,15 +1,13 @@
 import React, { createContext, useEffect, useState } from "react";
 import {
   createUserWithEmailAndPassword,
-  getAuth,
-  onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  onAuthStateChanged,
   updateProfile,
 } from "firebase/auth";
-import app from "../../firebase.init";
+import { auth } from "../../firebase.init";
 
-const auth = getAuth(app);
 export const AuthContext = createContext();
 
 const AuthProvider = ({ children }) => {
@@ -28,29 +26,33 @@ const AuthProvider = ({ children }) => {
 
   const logOut = () => signOut(auth);
 
-  const updateUser = (data) =>
-    auth.currentUser && updateProfile(auth.currentUser, data);
+  const updateUser = async (data) => {
+    if (!auth.currentUser) return;
+    await updateProfile(auth.currentUser, data);
+    await auth.currentUser.reload();
+    setUser({ ...auth.currentUser });
+  };
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsub = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setLoading(false);
     });
-    return () => unsubscribe();
+    return () => unsub();
   }, []);
 
-  const authData = {
+  const value = {
     user,
     setUser,
+    loading,
+    setLoading,
     createUser,
     loggedIn,
     logOut,
     updateUser,
-    loading,
-    setLoading,
   };
 
-  return <AuthContext value={authData}>{children}</AuthContext>;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export default AuthProvider;

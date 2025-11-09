@@ -1,23 +1,16 @@
 import React from "react";
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
-import { Link } from "react-router";
 
 const Footer = () => {
   return (
     <footer className="bg-white text-gray-700 pt-16 pb-10">
       <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div>
-          <h2 className="text-3xl font-bold text-pink-500">Kids Toy Store</h2>
-          <p className="text-sm mt-3 text-gray-500">
-            Play. Learn. Dream. A world full of toys for every imagination!
-          </p>
+          <h2 className="text-3xl font-bold text-pink-500">Movie Master</h2>
         </div>
         <div>
           <h3 className="font-semibold text-gray-900 mb-3 text-lg">Products</h3>
           <ul className="space-y-2 text-sm">
-            <li className="hover:text-pink-500 cursor-pointer">
-              <Link to="">All Toys</Link>
-            </li>
             <li className="hover:text-pink-500 cursor-pointer">Pricing</li>
             <li className="hover:text-pink-500 cursor-pointer">Categories</li>
             <li className="hover:text-pink-500 cursor-pointer">New Arrivals</li>
@@ -70,7 +63,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="border-t border-gray-200 mt-14 pt-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Kids Toy Store. All Rights Reserved.
+        © {new Date().getFullYear()} Movie Master Pro. All Rights Reserved.
         <div className="mt-2">
           <a href="https://en.wikipedia.org/wiki/Toy" className="">
             Terms of Service

@@ -4,7 +4,6 @@ import { AuthContext } from "../src/Provider/AuthProvider";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../firebase.init";
 import Swal from "sweetalert2";
-import { FcGoogle } from "react-icons/fc";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Register = () => {
@@ -12,67 +11,52 @@ const Register = () => {
   const { createUser, setUser, updateUser } = useContext(AuthContext);
   const [validPass, setValidPass] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.title = "Kids Toy Store | Register";
   }, []);
 
-  const handleGoogleAcc = () => {
-    signInWithPopup(auth, googleProvider)
-      .then(() => {
-        Swal.fire({
-          title: "Registration Successfully!",
-          icon: "success",
-        });
-        navigate("/");
-      })
-      .catch((e) => {
-        console.log(e);
-      });
+  const handleGoogleAcc = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      setUser(result.user);
+      Swal.fire({ title: "Registration Successfully!", icon: "success" });
+      navigate("/");
+    } catch {
+      Swal.fire({ title: "Google sign-in failed!", icon: "error" });
+    }
   };
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
-    const name = e.target.name.value;
-    const photo = e.target.photo.value;
-    const email = e.target.email.value;
+    const name = e.target.name.value.trim();
+    const photo = e.target.photo.value.trim();
+    const email = e.target.email.value.trim();
     const password = e.target.password.value;
 
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters!");
-      return;
-    } else if (!/[A-Z]/.test(password)) {
-      setError("Password must contain at least one uppercase letter!");
-      return;
-    } else if (!/[a-z]/.test(password)) {
-      setError("Password must contain at least one lowercase letter!");
-      return;
-    } else {
-      setValidPass("Password is valid, Registration Successfully!");
-      setError("");
-    }
+    if (password.length < 6)
+      return setError("Password must be at least 6 characters!");
+    if (!/[A-Z]/.test(password))
+      return setError("Password must contain at least one uppercase letter!");
+    if (!/[a-z]/.test(password))
+      return setError("Password must contain at least one lowercase letter!");
+    setError("");
+    setValidPass("Password is valid, Registration Successfully!");
 
-    createUser(email, password)
-      .then((res) => {
-        const user = res.user;
-        updateUser({ displayName: name, photoURL: photo })
-          .then(() => {
-            setUser(user);
-            Swal.fire({
-              title: "Registration Successfully!",
-              icon: "success",
-            });
-            navigate("/");
-          })
-          .catch((e) => {
-            console.log(e);
-          });
-      })
-      .catch((e) => {
-        console.log(e);
+    try {
+      const res = await createUser(email, password);
+      await updateUser({ displayName: name, photoURL: photo });
+      Swal.fire({ title: "Registration Successfully!", icon: "success" });
+      navigate("/");
+    } catch (e) {
+      Swal.fire({
+        title: "Registration failed!",
+        text: e.message,
+        icon: "error",
       });
+    }
   };
 
   return (
@@ -131,44 +115,17 @@ const Register = () => {
           {validPass && (
             <p className="text-green-500 font-medium">{validPass}</p>
           )}
-
           <button
             type="submit"
-            className="btn w-full  rounded-2xl hover:bg-amber-600 hover:text-white flex items-center justify-center gap-2 transition-all duration-200"
+            className="btn w-full rounded-2xl hover:bg-amber-600 hover:text-white flex items-center justify-center gap-2 transition-all duration-200"
           >
             Register
           </button>
-
           <button
             type="button"
             onClick={handleGoogleAcc}
-            className="btn w-full  rounded-2xl hover:bg-amber-600 hover:text-white flex items-center justify-center gap-2 transition-all duration-200"
+            className="btn w-full rounded-2xl hover:bg-amber-600 hover:text-white flex items-center justify-center gap-2 transition-all duration-200"
           >
-            <svg
-              aria-label="Google logo"
-              width="18"
-              height="18"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 512 512"
-            >
-              <path fill="#fff" d="M0 0h512v512H0z" />
-              <path
-                fill="#34a853"
-                d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"
-              />
-              <path
-                fill="#4285f4"
-                d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"
-              />
-              <path
-                fill="#fbbc02"
-                d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"
-              />
-              <path
-                fill="#ea4335"
-                d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"
-              />
-            </svg>
             Login with Google
           </button>
         </form>
