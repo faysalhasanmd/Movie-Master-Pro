@@ -4,7 +4,8 @@ import { AuthContext } from "../src/Provider/AuthProvider";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../firebase.init";
 import Swal from "sweetalert2";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 
 const Register = () => {
   const googleProvider = new GoogleAuthProvider();
@@ -126,7 +127,7 @@ const Register = () => {
             onClick={handleGoogleAcc}
             className="btn w-full rounded-2xl hover:bg-amber-600 hover:text-white flex items-center justify-center gap-2 transition-all duration-200"
           >
-            Login with Google
+            <FcGoogle /> Login with Google
           </button>
         </form>
         <p className="mt-4 text-center text-gray-600">

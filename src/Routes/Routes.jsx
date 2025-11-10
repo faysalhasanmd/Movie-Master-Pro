@@ -11,6 +11,9 @@ import PrivateRoute from "../PrivateRoute/PrivateRoute";
 import Error from "../Error/Error";
 import MyCollection from "../MyCollection/MyCollection";
 import AllMovie from "../AllMovie/AllMovie";
+// import HeroSection from "../HeroSection/HeroSection";
+import MovieDetails from "../MovieDetails/MovieDetails";
+import UpdateMovie from "./UpdateMovie/UpdateMovie";
 
 export const router = createBrowserRouter([
   {
@@ -20,7 +23,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home></Home>,
-        loader: () => fetch("/data.json"),
+        loader: () => fetch("http://localhost:3000/movies"),
       },
       {
         path: "/footer",
@@ -28,14 +31,34 @@ export const router = createBrowserRouter([
       },
       {
         path: "myCollection",
-        element: <MyCollection></MyCollection>,
+        element: (
+          <PrivateRoute>
+            <MyCollection></MyCollection>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/update-movie/:id",
+        element: (
+          <PrivateRoute>
+            <UpdateMovie></UpdateMovie>
+          </PrivateRoute>
+        ),
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/movies/${params.id}`),
       },
       {
         path: "allMovie",
+        loader: () => fetch("http://localhost:3000/movies"),
         element: <AllMovie></AllMovie>,
       },
     ],
   },
+  // {
+  //   path: "/heroSection",
+  //   loader: () => fetch("http://localhost:3000/movies"),
+  //   element: <HeroSection></HeroSection>,
+  // },
   {
     path: "/auth",
     element: <AuthRoot></AuthRoot>,
@@ -52,14 +75,17 @@ export const router = createBrowserRouter([
   },
 
   {
-    path: "/view-details/:toyId",
+    path: "/movies/:id",
     element: (
       <PrivateRoute>
-        <ViewDetails />
+        <MovieDetails></MovieDetails>
       </PrivateRoute>
     ),
+    loader: async ({ params }) => {
+      const res = await fetch(`http://localhost:3000/movies/${params.id}`);
+      return res.json();
+    },
   },
-
   {
     path: "/my-profile",
     element: (
